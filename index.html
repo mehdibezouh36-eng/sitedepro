@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MEHDI999 - Links</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Orbitron', sans-serif;
+      color: white;
+      text-align: center;
+      height: 100vh;
+      overflow: hidden;
+      background: black;
+    }
+
+    /* 🎬 Page d’accueil */
+    #welcome-screen {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      z-index: 1000;
+      overflow: hidden;
+    }
+    #welcome-screen h1,
+    #welcome-screen h2 {
+      font-size: 3rem;
+      color: #fff;
+      text-shadow: 0 0 15px #ffffff, 0 0 30px #ff00ff, 0 0 45px #ff0080;
+      margin: 10px 0;
+      z-index: 1;
+    }
+    #welcome-screen button {
+      padding: 18px 35px;
+      font-size: 1.5rem;
+      cursor: pointer;
+      background: rgba(0, 0, 0, 0.7);
+      color: white;
+      border-radius: 12px;
+      position: relative;
+      z-index: 1;
+      overflow: hidden;
+    }
+    #welcome-screen button::before {
+      content: "";
+      position: absolute;
+      top: -3px; left: -3px; right: -3px; bottom: -3px;
+      background: linear-gradient(270deg, #ff0080, #c304f3, #f504ac, #e100ff);
+      background-size: 600% 600%;
+      border-radius: 14px;
+      z-index: -1;
+      animation: rgbGlow 8s linear infinite;
+    }
+    @keyframes rgbGlow {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    /* Vidéo en fond accueil */
+    #welcome-screen #background-video {
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: -1;
+    }
+
+    /* Contenu principal */
+    #site-content {
+      display: none;
+      width: 100%;
+      height: 100%;
+    }
+
+    /* Vidéo en fond site */
+    #site-content #background-video {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: -2;
+    }
+
+    /* --- HEADER --- */
+    header {
+      padding: 40px 20px 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+    header img {
+      width: 140px;
+      border-radius: 50%;
+      border: 3px solid #00ffcc;
+      box-shadow: 0 0 25px #00ffcc;
+      margin-bottom: 15px;
+    }
+    header h1 {
+      font-size: 2.5rem;
+      color: #00faff;
+      text-shadow: 0 0 20px #00ffcc;
+      margin: 0;
+    }
+    .bio {
+      font-size: 1.2rem;
+      margin-top: 10px;
+      color: #00faff;
+      text-shadow: 0 0 15px #00ffcc;
+    }
+
+    /* --- LIENS --- */
+    .links {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      margin: 40px auto;
+      width: 90%;
+      max-width: 400px;
+    }
+    .link-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      background: rgba(20, 20, 30, 0.85);
+      padding: 18px;
+      border-radius: 15px;
+      text-decoration: none;
+      color: white;
+      font-size: 1.3rem;
+      font-weight: bold;
+      position: relative;
+      overflow: hidden;
+      z-index: 1;
+      cursor: pointer;
+    }
+    .link-btn i {
+      font-size: 1.5rem;
+    }
+    .link-btn::before {
+      content: "";
+      position: absolute;
+      top: -2px; left: -2px; right: -2px; bottom: -2px;
+      background: linear-gradient(270deg, #ff0080, #c304f3, #f504ac, #e100ff);
+      background-size: 600% 600%;
+      border-radius: 15px;
+      z-index: -1;
+      animation: rgbGlow 8s linear infinite;
+    }
+    .link-btn:hover {
+      transform: scale(1.08);
+      box-shadow: 0 0 30px #00ffcc, 0 0 60px #0099ff;
+    }
+
+    footer {
+      margin: 20px;
+      font-size: 0.9rem;
+      opacity: 0.7;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 🎬 Page d’accueil -->
+  <div id="welcome-screen">
+    <video autoplay muted loop id="background-video">
+      <source src="toyota.mp4" type="video/mp4">
+    </video>
+    <h1>Hey Friends</h1>
+    <h2>Access My Links</h2>
+    <button onclick="enterSite()">Enter</button>
+  </div>
+
+  <!-- 🎶 Musique de fond -->
+  <audio id="bg-music" loop>
+    <source src="werenoi.mp3" type="audio/mpeg">
+  </audio>
+
+  <!-- Contenu du site -->
+  <div id="site-content">
+    <video autoplay muted loop id="background-video">
+      <source src="bmw.mp4" type="video/mp4">
+    </video>
+
+    <header>
+      <img src="logo.png" alt="Logo">
+      <h1>MEHDI999</h1>
+      <p class="bio">🎮 Passionate gamer & racing enthusiast | Chasing speed, precision, and the thrill of the track | Always leveling up both on and off the asphalt 🏎️</p>
+    </header>
+
+    <main>
+      <div class="links">
+        <a href="https://discord.gg/yRBpkGPzvp" class="link-btn"><i class="fab fa-discord"></i> Discord</a>
+        <a href="https://www.tiktok.com/@mehdi.9990?is_from_webapp=1&sender_device=pc" class="link-btn"><i class="fab fa-tiktok"></i> TikTok</a>
+        <a href="https://steamcommunity.com/profiles/76561199758231518/" class="link-btn"><i class="fab fa-steam"></i> Steam</a>
+        <a href="https://account.xbox.com/profile?gamertag=mehdibzh" class="link-btn"><i class="fab fa-xbox"></i> Xbox</a>
+        <a href="https://launcher.store.epicgames.com/u/bf6ab5ed39df48b68ce74785bfdc7888/" class="link-btn"><img src="https://upload.wikimedia.org/wikipedia/commons/3/31/Epic_Games_logo.svg" alt="Epic Games" style="height:24px;"> Epic Games</a>
+      </div>
+    </main>
+    <footer>
+      © 2025 - MEHDI999
+    </footer>
+  </div>
+
+  <script>
+    function enterSite() {
+      document.getElementById("welcome-screen").style.display = "none";
+      document.getElementById("site-content").style.display = "block";
+      // Lance la musique après le clic
+      document.getElementById("bg-music").play();
+    }
+  </script>
+</body>
+</html>
